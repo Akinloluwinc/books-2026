@@ -139,11 +139,15 @@ cite{font-style:normal;white-space:nowrap}
 .eden{--cloth:#efe2bf;--foil:#6d1c1c;--p:602;--w:92;--x:3.5}
 .eden cite{font:400 min(11cqi,calc(var(--h)*.6))/1.05 "Chonburi",serif}
 
-/* Four volumes, one sun across all of them */
+/* Four volumes, one sun across all of them. The set stays together when the stack is sorted. */
 .sun .spine{--cloth:#dd4b27;--foil:#000;--p:306;--w:94;--x:2;
   background:url(cloth.png) 0 0/48px,radial-gradient(circle at var(--sun,67%) calc((2 - var(--i)) * var(--h)),#f8dc8a calc(var(--h)*1.7),transparent calc(var(--h)*1.7 + .7px)) no-repeat,var(--cloth)}
 .sun .spine:nth-child(2){--x:2.5}
 .sun .spine:nth-child(3){--x:1.7}
+/* The sequel sits under them: the sea, with the sun reflected in it */
+.sun .urth{--cloth:#3b9a90;--p:372;--w:96;--x:1.2;background:url(cloth.png) 0 0/48px var(--cloth)}
+.urth svg{left:var(--sun,67%);right:auto;transform:translateX(-50%);fill:#f8dc8a}
+.urth .mid{display:none}                    /* keeps the title clear on narrow screens */
 .sun cite{font:600 min(7cqi,calc(var(--h)*.6))/1.05 "Grenze Gotisch",serif}
 
 .floor{background:var(--floor);color:#f3dfd9;padding:20px 18px calc(24px + env(safe-area-inset-bottom))}
@@ -183,13 +187,14 @@ cite{font-style:normal;white-space:nowrap}
 }
 /* Wide screens: heading on the left, stack on the right, both standing on the floor */
 @media (min-width:1040px){
-  :root{--u:clamp(.766px,(100svh - 118px) / 1393,1.17px)}
+  :root{--u:clamp(.766px,(100svh - 118px) / 1457,1.17px)}
   .room{grid-template-columns:1fr calc(var(--u) * 764);grid-template-rows:1fr auto;column-gap:5vw}
   header{position:sticky;top:0;align-self:start;padding:11vh 0 40px 6vw}
   h1{font-size:clamp(3.2rem,9vw - 2.6rem,7.5rem);max-width:6em}
   .by-what{font-size:clamp(1.0625rem,1.15vw,1.4rem)}
   .stack{margin:40px 6vw 0 -6vw}
   .floor{grid-column:1/-1;padding-inline:6vw}
+  .urth .mid{display:inline}
 }
 </style>
 </head>
@@ -270,12 +275,16 @@ cite{font-style:normal;white-space:nowrap}
   <li class="spine eden" data-year="1952" data-pages="602">
     <cite>East of Eden</cite> <span class="who">John Steinbeck<i>, </i><br>1952, reread</span>
   </li>
-  <li class="set sun" data-year="1980" data-pages="1225">
-    <ol aria-label="The Book of the New Sun, in four volumes">
+  <li class="set sun" data-year="1980" data-pages="1597">
+    <ol aria-label="The Book of the New Sun, in four volumes, and its sequel">
       <li class="spine" style="--i:0"><cite>The Shadow of the Torturer</cite> <span class="who">The Book of the New Sun 1<i>. </i><br>Gene Wolfe, 1980</span></li>
       <li class="spine" style="--i:1"><cite>The Claw of the Conciliator</cite> <span class="who">The Book of the New Sun 2<i>. </i><br>Gene Wolfe, 1981</span></li>
       <li class="spine" style="--i:2"><cite>The Sword of the Lictor</cite> <span class="who">The Book of the New Sun 3<i>. </i><br>Gene Wolfe, 1982</span></li>
       <li class="spine" style="--i:3"><cite>The Citadel of the Autarch</cite> <span class="who">The Book of the New Sun 4<i>. </i><br>Gene Wolfe, 1983</span></li>
+      <li class="spine urth">
+        <svg viewBox="0 0 300 100" aria-hidden="true"><rect x="19" y="0" width="262" height="7" rx="3.5"/><rect x="58" y="16" width="196" height="6.5" rx="3.25"/><rect class="mid" x="29" y="32" width="222" height="6" rx="3"/><rect class="mid" x="87" y="48" width="142" height="5.5" rx="2.75"/><rect x="64" y="64" width="164" height="5" rx="2.5"/><rect x="112" y="77" width="84" height="4.5" rx="2.25"/><rect x="126" y="90" width="46" height="4" rx="2"/></svg>
+        <cite>The Urth of the New Sun</cite> <span class="who">Gene Wolfe<i>, </i><br>1987</span>
+      </li>
     </ol>
   </li>
 </ol>
