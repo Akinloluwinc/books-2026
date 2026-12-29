@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Books I read in 2026</title>
+<meta name="theme-color" content="#e4c4be">
+<meta name="description" content="Twelve titles in fifteen volumes, from Hyperion to The Book of the New Sun.">
+<meta property="og:title" content="Books I read in 2026">
+<meta property="og:description" content="Twelve titles in fifteen volumes, from Hyperion to The Book of the New Sun.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://akinloluwinc.github.io/books-2026/">
+<meta property="og:image" content="https://akinloluwinc.github.io/books-2026/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A stack of colourful book spines, the bottom four sharing one yellow sun">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23174b49' d='M4 3h24v7H4z'/%3E%3Cpath fill='%23d3b32a' d='M2 11h26v5H2z'/%3E%3Cpath fill='%23dd4b27' d='M3 17h27v12H3z'/%3E%3Ccircle cx='21' cy='23' r='5' fill='%23f8dc8a'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Marcellus";src:url(fonts/marcellus.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Jost";src:url(fonts/jost-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Alfa Slab One";src:url(fonts/alfa-slab-one.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Shippori Mincho";src:url(fonts/shippori-mincho-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Big Shoulders Display";src:url(fonts/big-shoulders-display-800.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"IM Fell DW Pica";src:url(fonts/im-fell-dw-pica.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Goudy Bookletter 1911";src:url(fonts/goudy-bookletter-1911.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Syne";src:url(fonts/syne-800.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Sorts Mill Goudy";src:url(fonts/sorts-mill-goudy-italic.woff2) format("woff2");font-style:italic;font-display:swap}
+@font-face{font-family:"Chonburi";src:url(fonts/chonburi.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Grenze Gotisch";src:url(fonts/grenze-gotisch-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(fonts/alegreya-sans-500.woff2) format("woff2");font-weight:500;font-display:swap}
+
+:root{
+  --wall:#e4c4be;
+  --floor:#471c1b;
+  --tower:clamp(820px,259vw,1100px);      /* height of the whole stack */
+}
+*{box-sizing:border-box}
+html{color-scheme:light;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--wall);color:#000;font:500 1.0625rem/1.4 "Alegreya Sans",Candara,Verdana,sans-serif}
+
+.room{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;background:var(--wall)}
+header{padding:26px 18px 28px}
+h1{margin:0;font:400 clamp(2.6rem,12.4vw,4.4rem)/.95 "Goudy Bookletter 1911",Georgia,serif;letter-spacing:-.012em}
+header p{margin:.7rem 0 0}
+
+/* ---------- Stack by ---------- */
+.by-what{display:none;margin:.5rem 0 0;padding:0;border:0}
+.js .by-what{display:block}
+.by-what legend{float:left;margin-right:.45rem;padding:.6rem 0}
+.by-what label{position:relative;display:inline-block;padding:.6rem .5rem;cursor:pointer}
+.by-what input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.by-what span{border-bottom:2px solid transparent}
+.by-what input:checked+span{border-color:currentColor}
+.by-what input:focus-visible+span{outline:2px solid #000;outline-offset:4px}
+
+/* ---------- The stack ---------- */
+.stack,.set ol{list-style:none;margin:0;padding:0}
+.stack{align-self:end;margin:0 14px;container-type:inline-size}
+
+/* One spine.
+   --p    pages, which sets the thickness
+   --w    width of the book, --x  nudge to the right (both % of the stack)
+   --art  % kept clear on the right for the drawing
+   To add a book: copy an <li class="spine ..."> below, give it a class here with
+   its own --cloth, --foil and --p, and set data-year and data-pages for sorting. */
+.spine{
+  --art:0;
+  --h:calc(var(--tower) * (18 + var(--p) / 8) / 1005);
+  position:relative;display:flex;flex-direction:column;justify-content:center;gap:.16rem;
+  height:var(--h);width:calc(var(--w) * 1%);margin-left:calc(var(--x) * 1%);
+  padding:0 calc(var(--art) * 1% + 3%) 0 4%;overflow:hidden;border-radius:3px;
+  background:url(cloth.png) 0 0/48px var(--cloth);color:var(--foil);
+  box-shadow:inset 0 1px rgb(255 255 255/.24),inset 0 -1.5px rgb(0 0 0/.36);
+}
+.spine>*{position:relative}
+cite{font-style:normal;white-space:nowrap}
+.who{font:500 clamp(.7rem,3.65cqi,.875rem)/1.15 "Alegreya Sans",Candara,sans-serif;white-space:nowrap}
+.who i{font-style:normal}
+.who br{display:none}
+.spine svg{position:absolute;top:0;right:0;height:100%;fill:currentColor}
+.spine .line{fill:none;stroke:currentColor}
+
+.hyperion{--cloth:#174b49;--foil:#dfe9e2;--p:482;--w:97;--x:1;--art:30}
+.hyperion cite{font:400 min(12.2cqi,calc(var(--h)*.6))/1.08 "Marcellus",serif}
+.hyperion svg{right:18.5%}
+.fall{--cloth:#b4ccc3;--foil:#103b3a;--p:517;--w:97;--x:2.4;--art:30}
+.fall cite{font:400 min(6.4cqi,calc(var(--h)*.6))/1.15 "Marcellus",serif}
+.fall svg{right:.5%}
+.fabric{--cloth:#2748b8;--foil:#fff;--p:390;--w:93;--x:0;--art:28}
+.fabric cite{font:500 min(6.5cqi,calc(var(--h)*.6))/1.15 "Jost",sans-serif}
+.fabric svg{right:4%}
+.zebras{--cloth:#f5f5f0;--foil:#000;--p:560;--w:100;--x:0;--art:32}
+.zebras cite{font:400 min(6.7cqi,calc(var(--h)*.6))/1 "Alfa Slab One",serif}
+.lovers{--cloth:#141b46;--foil:#f6e7a4;--p:224;--w:90;--x:5}
+.lovers cite{font:500 min(5.2cqi,calc(var(--h)*.6))/1.1 "Shippori Mincho",serif}
+.lovers svg{right:1%}
+.faith{--cloth:#d3b32a;--foil:#000;--p:448;--w:100;--x:0;--art:18}
+.faith cite{font:800 min(10.4cqi,calc(var(--h)*.66))/1 "Big Shoulders Display",sans-serif}
+.best{--cloth:#3a3633;--foil:#e9dfcf;--p:480;--w:99;--x:1}
+.best cite{font:400 min(8.2cqi,calc(var(--h)*.6))/1.1 "IM Fell DW Pica",serif}
+.waste{--cloth:#a48cc4;--foil:#000;--p:64;--w:86;--x:8;flex-direction:row;justify-content:flex-start;align-items:center;gap:.6rem}
+.waste cite{font:400 min(4.9cqi,calc(var(--h)*.74))/1 "Goudy Bookletter 1911",serif}
+.hummingbird{--cloth:#006548;--foil:#ffc6d3;--p:368;--w:98;--x:.5;--art:30}
+.hummingbird cite{font:800 min(5.3cqi,calc(var(--h)*.6))/.96 "Syne",sans-serif}
+.hummingbird svg{right:3%;height:86%;top:7%}
+.home{--cloth:#dc9f63;--foil:#000;--p:523;--w:100;--x:0}
+.home cite{font:italic 400 min(9.8cqi,calc(var(--h)*.6))/1.05 "Sorts Mill Goudy",serif}
+.home svg{height:210%;top:-62%;right:-7%;color:#c98748}
+.eden{--cloth:#efe2bf;--foil:#6d1c1c;--p:602;--w:92;--x:3.5}
+.eden cite{font:400 min(11cqi,calc(var(--h)*.6))/1.05 "Chonburi",serif}
+
+/* Four volumes, one sun across all of them */
+.sun .spine{--cloth:#dd4b27;--foil:#000;--p:306;--w:94;--x:2;
+  background:url(cloth.png) 0 0/48px,radial-gradient(circle at var(--sun,67%) calc((2 - var(--i)) * var(--h)),#f8dc8a calc(var(--h)*1.7),transparent calc(var(--h)*1.7 + .7px)) no-repeat,var(--cloth)}
+.sun .spine:nth-child(2){--x:2.5}
+.sun .spine:nth-child(3){--x:1.7}
+.sun cite{font:600 min(7cqi,calc(var(--h)*.6))/1.05 "Grenze Gotisch",serif}
+
+.floor{background:var(--floor);color:#f3dfd9;padding:20px 18px calc(24px + env(safe-area-inset-bottom))}
+.floor p{margin:0}
+
+/* Room to put the author on the same line as the title */
+@container (min-width:500px){
+  .spine{flex-direction:row;align-items:center;justify-content:space-between;gap:1rem}
+  .waste{justify-content:space-between}
+  .who{font-size:clamp(.8125rem,calc(var(--tower) * .0178),1rem);text-align:right}
+  .who i{display:none}
+  .who br{display:inline}
+  .hyperion{--art:25}
+  .fall{--art:17}
+  .fabric{--art:17}
+  .zebras{--art:18}
+  .lovers{--art:7}
+  .lovers cite{font-size:min(4cqi,calc(var(--h)*.6))}
+  .faith{--art:11}
+  .hummingbird{--art:15}
+  .fall cite{font-size:min(6cqi,calc(var(--h)*.6))}
+  .zebras cite{font-size:min(6.7cqi,calc(var(--h)*.39))}
+  .hummingbird cite{font-size:min(5.5cqi,calc(var(--h)*.41))}
+  .home cite{top:.07em}
+  .best cite{top:.05em}
+  .sun .spine{--sun:64%}
+}
+/* Wide screens: heading on the left, stack on the right, both standing on the floor */
+@media (min-width:1040px){
+  :root{--tower:clamp(770px,100svh - 118px,1180px)}
+  .room{grid-template-columns:1fr calc(var(--tower) * .76);grid-template-rows:1fr auto;column-gap:5vw}
+  header{padding:11vh 0 40px 6vw}
+  h1{font-size:clamp(3.2rem,9vw - 2.6rem,7.5rem);max-width:6em}
+  header p,.by-what{font-size:clamp(1.0625rem,1.15vw,1.4rem)}
+  .stack{margin:40px 6vw 0 -6vw}
+  .floor{grid-column:1/-1;padding-inline:6vw}
+}
+</style>
+</head>
+<body>
+<div class="room">
+<header>
+  <h1>Books I read in&nbsp;2026</h1>
+  <p>Twelve titles in fifteen volumes. Two were&nbsp;rereads.</p>
+  <fieldset class="by-what">
+    <legend>Stack by</legend>
+    <label><input type="radio" name="by" value="list" checked><span>list</span></label>
+    <label><input type="radio" name="by" value="age"><span>age</span></label>
+    <label><input type="radio" name="by" value="length"><span>length</span></label>
+  </fieldset>
+</header>
+
+<ol class="stack">
+  <li class="spine hyperion" data-year="1989" data-pages="482">
+    <svg viewBox="0 0 53 100" aria-hidden="true"><path class="line" stroke-width="2.8" d="M4 0v100M11.5 0v100M19 0v100M26.5 0v100M34 0v100M41.5 0v100M49 0v100"/></svg>
+    <cite>Hyperion</cite> <span class="who">Dan Simmons<i>, </i><br>1989</span>
+  </li>
+  <li class="spine fall" data-year="1990" data-pages="517">
+    <svg viewBox="0 0 140 100" aria-hidden="true"><path class="line" stroke-width="2.8" d="M4 100l0.0 -92.0M11.5 100l6.4 -91.8M19 100l16.0 -90.6M26.5 100l30.0 -87.0M34 100l48.8 -78.0M41.5 100l70.5 -59.1M49 100l88.4 -25.4"/></svg>
+    <cite>The Fall of Hyperion</cite> <span class="who">Dan Simmons<i>, </i><br>1990</span>
+  </li>
+  <li class="spine fabric" data-year="1997" data-pages="390">
+    <svg viewBox="0 0 114 100" aria-hidden="true"><path d="M2.600 0h.8v100h-.8zM11.500 0h.9v100h-.9zM19.900 0h2.100v100h-2.100zM28.200 0h3.600v100h-3.600zM36.500 0h5.100v100h-5.100zM44.900 0h6.200v100h-6.200zM53.700 0h6.600v100h-6.600zM62.900 0h6.200v100h-6.200zM72.500 0h5.100v100h-5.100zM82.200 0h3.600v100h-3.600zM91.900 0h2.100v100h-2.100zM101.500 0h.9v100h-.9zM110.600 0h.8v100h-.8z"/></svg>
+    <cite>The Fabric of Reality</cite> <span class="who">David Deutsch<i>, </i><br>1997</span>
+  </li>
+  <li class="spine zebras" data-year="1994" data-pages="560">
+    <svg viewBox="0 0 142 100" aria-hidden="true"><path d="M15 0C21 26 12 50 20 80 19 54 30 30 26 0zM29 100C35 74 36 50 31 20 45 46 47 76 43 100zM49 0C59 30 47 62 56 100H70C61 64 73 32 63 0zM77 0C85 22 80 38 82 52 75 70 78 86 79 100H90C88 84 90 73 91 63 96 74 98 88 97 100H108C106 76 99 54 98 38 97 24 95 12 93 0zM106 0C111 26 112 52 119 78 119 48 119 22 116 0zM126 0C130 34 122 66 131 100H150V0z"/></svg>
+    <cite>Why Zebras<br> Don’t Get Ulcers</cite> <span class="who">Robert M. Sapolsky<i>, </i><br>1994</span>
+  </li>
+  <li class="spine lovers" data-year="2011" data-pages="224">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="24" cy="18" r="2.400"/><circle cx="48" cy="28" r="3.200"/><circle cx="78" cy="51" r="4.200"/><circle cx="53" cy="72" r="1.600"/><circle cx="38" cy="56" r="1.600"/><circle cx="89" cy="65" r="3.200"/><circle cx="7" cy="37" r="3.200"/><circle cx="90" cy="14" r="1.600"/><circle cx="91" cy="80" r="1.600"/><circle cx="80" cy="27" r="2"/></svg>
+    <cite>All the Lovers in the Night</cite> <span class="who">Mieko Kawakami, 2011<i>, </i><br>tr. Sam Bett and David Boyd</span>
+  </li>
+  <li class="spine faith" data-year="2026" data-pages="448">
+    <svg viewBox="0 0 84 100" aria-hidden="true"><path d="M0 0H84L73 58 63 0 52 58 42 0 31 58 21 0 10 58zM0 100H84L73.500 100 63 42 52.500 100 42 42 31.500 100 21 42 10.500 100z"/></svg>
+    <cite>The Faith of Beasts</cite> <span class="who">James S. A. Corey<i>, </i><br>2026</span>
+  </li>
+  <li class="spine best" data-year="2009" data-pages="480">
+    <cite>The Best of Gene Wolfe</cite> <span class="who">Gene Wolfe<i>, </i><br>2009</span>
+  </li>
+  <li class="spine waste" data-year="1922" data-pages="64">
+    <cite>The Waste Land</cite> <span class="who">T. S. Eliot, 1922, reread</span>
+  </li>
+  <li class="spine hummingbird" data-year="2021" data-pages="368">
+    <svg viewBox="0 0 160 100" aria-hidden="true"><path class="line" stroke-width="2" d="M151.3 66.9C148.6 76 140.7 84.2 134.7 87.6C128.6 91 120.9 89.4 114.9 87.3C108.9 85.3 103.6 80 98.7 75.3C93.9 70.5 90 64.4 85.9 58.8C81.8 53.1 78.2 46.9 74.1 41.2C70 35.6 66.1 29.5 61.3 24.7C56.4 20 51.1 14.7 45.1 12.7C39.1 10.6 31.4 9 25.3 12.4C19.3 15.8 11.4 24 8.7 33.1C5.9 42.2 5.9 57.8 8.7 66.9C11.4 76 19.3 84.2 25.3 87.6C31.4 91 39.1 89.4 45.1 87.3C51.1 85.3 56.4 80 61.3 75.3C66.1 70.5 70 64.4 74.1 58.8C78.2 53.1 81.8 46.9 85.9 41.2C90 35.6 93.9 29.5 98.7 24.7C103.6 20 108.9 14.7 114.9 12.7C120.9 10.6 128.6 9 134.7 12.4C140.7 15.8 148.6 24 151.3 33.1C154.1 42.2 154.1 57.8 151.3 66.9zM139.8 63C137.4 69.9 130.9 76.2 125.8 78.8C120.7 81.5 114.2 80.2 109.2 78.7C104.2 77.1 99.7 73 95.7 69.4C91.6 65.7 88.3 61.1 84.9 56.7C81.5 52.4 78.5 47.6 75.1 43.3C71.7 38.9 68.4 34.3 64.3 30.6C60.3 27 55.8 22.9 50.8 21.3C45.8 19.8 39.3 18.5 34.2 21.2C29.1 23.8 22.6 30.1 20.2 37C17.9 44 17.9 56 20.2 63C22.6 69.9 29.1 76.2 34.2 78.8C39.3 81.5 45.8 80.2 50.8 78.7C55.8 77.1 60.3 73 64.3 69.4C68.4 65.7 71.7 61.1 75.1 56.7C78.5 52.4 81.5 47.6 84.9 43.3C88.3 38.9 91.6 34.3 95.7 30.6C99.7 27 104.2 22.9 109.2 21.3C114.2 19.8 120.7 18.5 125.8 21.2C130.9 23.8 137.4 30.1 139.8 37C142.1 44 142.1 56 139.8 63zM128.2 59.4C126.3 64.4 121 68.9 116.9 70.8C112.8 72.7 107.6 71.8 103.6 70.7C99.5 69.5 95.9 66.6 92.7 64C89.4 61.3 86.7 58 84 54.8C81.2 51.7 78.8 48.3 76 45.2C73.3 42 70.6 38.7 67.3 36C64.1 33.4 60.5 30.5 56.4 29.3C52.4 28.2 47.2 27.3 43.1 29.2C39 31.1 33.7 35.6 31.8 40.6C29.9 45.7 29.9 54.3 31.8 59.4C33.7 64.4 39 68.9 43.1 70.8C47.2 72.7 52.4 71.8 56.4 70.7C60.5 69.5 64.1 66.6 67.3 64C70.6 61.3 73.3 58 76 54.8C78.8 51.7 81.2 48.3 84 45.2C86.7 42 89.4 38.7 92.7 36C95.9 33.4 99.5 30.5 103.6 29.3C107.6 28.2 112.8 27.3 116.9 29.2C121 31.1 126.3 35.6 128.2 40.6C130.1 45.7 130.1 54.3 128.2 59.4zM116.6 56C115.2 59.3 111.2 62.2 108.1 63.4C105 64.6 101 64.1 97.9 63.3C94.8 62.6 92.1 60.7 89.6 59C87.1 57.3 85.1 55.2 83 53.1C80.9 51.1 79.1 48.9 77 46.9C74.9 44.8 72.9 42.7 70.4 41C67.9 39.3 65.2 37.4 62.1 36.7C59 35.9 55 35.4 51.9 36.6C48.8 37.8 44.8 40.7 43.4 44C41.9 47.2 41.9 52.8 43.4 56C44.8 59.3 48.8 62.2 51.9 63.4C55 64.6 59 64.1 62.1 63.3C65.2 62.6 67.9 60.7 70.4 59C72.9 57.3 74.9 55.2 77 53.1C79.1 51.1 80.9 48.9 83 46.9C85.1 44.8 87.1 42.7 89.6 41C92.1 39.3 94.8 37.4 97.9 36.7C101 35.9 105 35.4 108.1 36.6C111.2 37.8 115.2 40.7 116.6 44C118.1 47.2 118.1 52.8 116.6 56z"/></svg>
+    <cite>Hummingbird<br> Salamander</cite> <span class="who">Jeff VanderMeer<i>, </i><br>2021</span>
+  </li>
+  <li class="spine home" data-year="1985" data-pages="523">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><path class="line" stroke-width="4" stroke-linecap="round" d="M64.1 62.8C64 63.3 64 64.9 63.4 65.8C62.9 66.7 61.9 67.8 60.8 68.4C59.6 69.1 58.1 69.6 56.5 69.6C55 69.6 53.1 69.2 51.5 68.4C50 67.6 48.3 66.2 47.1 64.6C46 62.9 45 60.7 44.7 58.5C44.4 56.3 44.5 53.6 45.3 51.2C46.1 48.9 47.5 46.3 49.4 44.4C51.4 42.4 54 40.6 56.8 39.6C59.6 38.7 63.1 38.2 66.3 38.6C69.5 39 73.1 40.1 76 42C78.9 43.9 81.8 46.7 83.7 49.8C85.6 53 87.1 57 87.5 61C87.9 64.9 87.5 69.4 86 73.4C84.6 77.3 82.1 81.5 78.9 84.6C75.8 87.7 71.5 90.5 67 92C62.6 93.5 57.3 94.2 52.4 93.6C47.5 93 42.1 91.3 37.7 88.5C33.4 85.8 29 81.7 26.1 77.1C23.3 72.5 21 66.7 20.3 61.1C19.7 55.5 20.2 49 22.1 43.4C23.9 37.8 27.3 32 31.6 27.6C35.8 23.1 41.6 19.1 47.6 16.9C53.6 14.6 60.8 13.5 67.4 14C74 14.5 81.3 16.7 87.3 20.1C93.2 23.6 99.1 28.8 103.2 34.6C107.2 40.5 110.4 48 111.6 55.3C112.8 62.6 112.4 71 110.3 78.3C108.2 85.6 104.2 93.3 99 99.2C93.8 105.1 82.4 111.3 79.1 113.7M55.9 57.2C56 56.7 56 55.1 56.6 54.2C57.1 53.3 58.1 52.2 59.2 51.6C60.4 50.9 61.9 50.4 63.5 50.4C65 50.4 66.9 50.8 68.5 51.6C70 52.4 71.7 53.8 72.9 55.4C74 57.1 75 59.3 75.3 61.5C75.6 63.7 75.5 66.4 74.7 68.8C73.9 71.1 72.5 73.7 70.6 75.6C68.6 77.6 66 79.4 63.2 80.4C60.4 81.3 56.9 81.8 53.7 81.4C50.5 81 46.9 79.9 44 78C41.1 76.1 38.2 73.3 36.3 70.2C34.4 67 32.9 63 32.5 59C32.1 55.1 32.5 50.6 34 46.6C35.4 42.7 37.9 38.5 41.1 35.4C44.2 32.3 48.5 29.5 53 28C57.4 26.5 62.7 25.8 67.6 26.4C72.5 27 77.9 28.7 82.3 31.5C86.6 34.2 91 38.3 93.9 42.9C96.7 47.5 99 53.3 99.7 58.9C100.3 64.5 99.8 71 97.9 76.6C96.1 82.2 92.7 88 88.4 92.4C84.2 96.9 78.4 100.9 72.4 103.1C66.4 105.4 59.2 106.5 52.6 106C46 105.5 38.7 103.3 32.7 99.9C26.8 96.4 20.9 91.2 16.8 85.4C12.8 79.5 9.6 72 8.4 64.7C7.2 57.4 7.6 49 9.7 41.7C11.8 34.4 15.8 26.7 21 20.8C26.2 14.9 37.6 8.7 40.9 6.3"/></svg>
+    <cite>Always Coming Home</cite> <span class="who">Ursula K. Le Guin<i>, </i><br>1985</span>
+  </li>
+  <li class="spine eden" data-year="1952" data-pages="602">
+    <cite>East of Eden</cite> <span class="who">John Steinbeck<i>, </i><br>1952, reread</span>
+  </li>
+  <li class="set sun" data-year="1980" data-pages="1225">
+    <ol aria-label="The Book of the New Sun, in four volumes">
+      <li class="spine" style="--i:0"><cite>The Shadow of the Torturer</cite> <span class="who">The Book of the New Sun 1<i>. </i><br>Gene Wolfe, 1980</span></li>
+      <li class="spine" style="--i:1"><cite>The Claw of the Conciliator</cite> <span class="who">The Book of the New Sun 2<i>. </i><br>Gene Wolfe, 1981</span></li>
+      <li class="spine" style="--i:2"><cite>The Sword of the Lictor</cite> <span class="who">The Book of the New Sun 3<i>. </i><br>Gene Wolfe, 1982</span></li>
+      <li class="spine" style="--i:3"><cite>The Citadel of the Autarch</cite> <span class="who">The Book of the New Sun 4<i>. </i><br>Gene Wolfe, 1983</span></li>
+    </ol>
+  </li>
+</ol>
+
+<footer class="floor"><p>Drawn roughly to thickness.</p></footer>
+</div>
+
+<script>
+(() => {
+  const stack = document.querySelector('.stack'), listed = [...stack.children];
+  const order = {
+    list: listed,
+    age: [...listed].sort((a, b) => b.dataset.year - a.dataset.year),      // oldest at the bottom
+    length: [...listed].sort((a, b) => a.dataset.pages - b.dataset.pages)  // longest at the bottom
+  };
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  document.documentElement.classList.add('js');
+  document.querySelector('.by-what').addEventListener('change', e => {
+    const from = new Map(listed.map(b => [b, b.getBoundingClientRect().top]));
+    stack.append(...order[e.target.value]);
+    if (still.matches) return;
+    listed.forEach(b => {
+      const y = from.get(b) - b.getBoundingClientRect().top;
+      if (!y) return;
+      const out = Math.sign(y) * Math.min(26, Math.abs(y) / 6);
+      b.animate([
+        {transform: `translate(0, ${y}px)`},
+        {transform: `translate(${out}px, ${y / 2}px)`, offset: .5},
+        {transform: 'none'}
+      ], {duration: 620, easing: 'cubic-bezier(.4,.05,.2,1)'});
+    });
+  });
+})();
+</script>
+</body>
+</html>
