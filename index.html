@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Books I read in 2026</title>
 <meta name="theme-color" content="#e4c4be">
-<meta name="description" content="Twelve titles in fifteen volumes, from Hyperion to The Book of the New Sun.">
+<meta name="description" content="R. S. Thomas, James Baldwin, Haruki Murakami, Ursula K. Le Guin, Gene Wolfe and others.">
 <meta property="og:title" content="Books I read in 2026">
-<meta property="og:description" content="Twelve titles in fifteen volumes, from Hyperion to The Book of the New Sun.">
+<meta property="og:description" content="R. S. Thomas, James Baldwin, Haruki Murakami, Ursula K. Le Guin, Gene Wolfe and others.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://akinloluwinc.github.io/books-2026/">
 <meta property="og:image" content="https://akinloluwinc.github.io/books-2026/preview.png">
@@ -17,6 +17,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23174b49' d='M4 3h24v7H4z'/%3E%3Cpath fill='%23d3b32a' d='M2 11h26v5H2z'/%3E%3Cpath fill='%23dd4b27' d='M3 17h27v12H3z'/%3E%3Ccircle cx='21' cy='23' r='5' fill='%23f8dc8a'/%3E%3C/svg%3E">
 <style>
+@font-face{font-family:"Castoro Titling";src:url(fonts/castoro-titling.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Libre Franklin";src:url(fonts/libre-franklin-800.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Klee One";src:url(fonts/klee-one-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Caprasimo";src:url(fonts/caprasimo.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Michroma";src:url(fonts/michroma.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Marcellus";src:url(fonts/marcellus.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Jost";src:url(fonts/jost-500.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"Alfa Slab One";src:url(fonts/alfa-slab-one.woff2) format("woff2");font-display:swap}
@@ -33,7 +38,7 @@
 :root{
   --wall:#e4c4be;
   --floor:#471c1b;
-  --tower:clamp(820px,259vw,1100px);      /* height of the whole stack */
+  --u:clamp(.816px,.2577vw,1.095px);      /* scale: a spine is 18 + pages/8 of these thick */
 }
 *{box-sizing:border-box}
 html{color-scheme:light;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -42,10 +47,9 @@ body{margin:0;background:var(--wall);color:#000;font:500 1.0625rem/1.4 "Alegreya
 .room{overflow-x:clip;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;background:var(--wall)}
 header{padding:26px 18px 28px}
 h1{margin:0;font:400 clamp(2.6rem,12.4vw,4.4rem)/.95 "Goudy Bookletter 1911",Georgia,serif;letter-spacing:-.012em}
-header p{margin:.7rem 0 0}
 
 /* ---------- Stack by ---------- */
-.by-what{display:none;margin:.5rem 0 0;padding:0;border:0}
+.by-what{display:none;margin:.65rem 0 0;padding:0;border:0}
 .js .by-what{display:block}
 .by-what legend{float:left;margin-right:.45rem;padding:.6rem 0}
 .by-what label{position:relative;display:inline-block;padding:.6rem .5rem;cursor:pointer}
@@ -66,7 +70,7 @@ header p{margin:.7rem 0 0}
    its own --cloth, --foil and --p, and set data-year and data-pages for sorting. */
 .spine{
   --art:0;
-  --h:calc(var(--tower) * (18 + var(--p) / 8) / 1005);
+  --h:calc(var(--u) * (18 + var(--p) / 8));
   position:relative;display:flex;flex-direction:column;justify-content:center;gap:.16rem;
   height:var(--h);width:calc(var(--w) * 1%);margin-left:calc(var(--x) * 1%);
   padding:0 calc(var(--art) * 1% + 3%) 0 4%;overflow:hidden;border-radius:3px;
@@ -80,6 +84,31 @@ cite{font-style:normal;white-space:nowrap}
 .who br{display:none}
 .spine svg{position:absolute;top:0;right:0;height:100%;fill:currentColor}
 .spine .line{fill:none;stroke:currentColor}
+
+.thomas{--cloth:#475868;--foil:#e6ebee;--p:548;--w:96;--x:2;--art:29}
+.thomas cite{font:400 min(5.9cqi,calc(var(--h)*.6))/1.12 "Castoro Titling",serif}
+.thomas svg{right:0}
+.country{--cloth:#b51f37;--foil:#fdeadd;--p:436;--w:91;--x:4.5;padding:0;
+  background:url(cloth.png) 0 0/48px,linear-gradient(90deg,var(--cloth) 50%,#1c1517 50%)}
+.country cite,.country .who{display:grid;grid-template-columns:1fr 1fr;column-gap:.3em;width:100%}
+.country b{font-weight:inherit}
+.country b:first-child{text-align:right}
+.country cite{font:800 min(8.6cqi,calc(var(--h)*.5))/1.05 "Libre Franklin",sans-serif;letter-spacing:-.02em}
+.country .who{column-gap:.7em}
+.city{--cloth:#cfcabc;--foil:#23262e;--p:464;--w:100;--x:0;--art:32}
+.city cite{font:600 min(5.7cqi,calc(var(--h)*.6))/1.08 "Klee One",cursive}
+.city svg{color:#928c7b}
+.guide{--cloth:#35b4c6;--foil:#000;--p:224;--w:95;--x:1.5;flex-direction:row;align-items:center;justify-content:space-between;gap:.5rem;padding-right:0}
+.guide cite{font:400 min(4.65cqi,calc(var(--h)*.37))/1.04 "Caprasimo",serif;margin-right:auto}
+.guide .who i{display:none}
+.guide .who br{display:inline}
+.guide .shelf{align-self:stretch;display:grid;place-items:center;width:calc(var(--h)*.72);margin-right:3%;background:#fbfaf4;font:500 calc(var(--h)*.37)/1 "Alegreya Sans",sans-serif;box-shadow:inset 1px 0 rgb(0 0 0/.16),inset -1px 0 rgb(0 0 0/.16)}
+.livesuit{--cloth:#1a1710;--foil:#d9b92f;--p:90;--w:90;--x:6;flex-direction:row;justify-content:flex-start;align-items:center;gap:.6rem}
+.livesuit cite{font:800 min(6.2cqi,calc(var(--h)*.76))/1 "Big Shoulders Display",sans-serif}
+.house{--cloth:#51409e;--foil:#efeaff;--p:473;--w:97;--x:1.5;--art:31}
+.house cite{font:400 min(6.1cqi,calc(var(--h)*.5))/1.15 "Michroma",sans-serif}
+.house svg{right:2.5%}
+.house .lit{fill:#ffd883}
 
 .hyperion{--cloth:#174b49;--foil:#dfe9e2;--p:482;--w:97;--x:1;--art:30}
 .hyperion cite{font:400 min(12.2cqi,calc(var(--h)*.6))/1.08 "Marcellus",serif}
@@ -124,9 +153,19 @@ cite{font-style:normal;white-space:nowrap}
 @container (min-width:500px){
   .spine{flex-direction:row;align-items:center;justify-content:space-between;gap:1rem}
   .waste{justify-content:space-between}
-  .who{font-size:clamp(.8125rem,calc(var(--tower) * .0178),1rem);text-align:right}
+  .who{font-size:clamp(.8125rem,calc(var(--u) * 17.9),1rem);text-align:right}
   .who i{display:none}
   .who br{display:inline}
+  .thomas{--art:17}
+  .thomas cite{font-size:min(5.9cqi,calc(var(--h)*.37))}
+  .country{flex-direction:column;align-items:stretch;justify-content:center;gap:0}
+  .country .who{text-align:left}
+  .city{--art:16}
+  .city cite{font-size:min(5.7cqi,calc(var(--h)*.37))}
+  .guide cite{font-size:min(3.6cqi,calc(var(--h)*.56))}
+  .guide cite br{display:none}
+  .livesuit{justify-content:space-between;--art:4}
+  .house{--art:18}
   .hyperion{--art:25}
   .fall{--art:17}
   .fabric{--art:17}
@@ -144,11 +183,11 @@ cite{font-style:normal;white-space:nowrap}
 }
 /* Wide screens: heading on the left, stack on the right, both standing on the floor */
 @media (min-width:1040px){
-  :root{--tower:clamp(770px,100svh - 118px,1180px)}
-  .room{grid-template-columns:1fr calc(var(--tower) * .76);grid-template-rows:1fr auto;column-gap:5vw}
-  header{padding:11vh 0 40px 6vw}
+  :root{--u:clamp(.766px,(100svh - 118px) / 1393,1.17px)}
+  .room{grid-template-columns:1fr calc(var(--u) * 764);grid-template-rows:1fr auto;column-gap:5vw}
+  header{position:sticky;top:0;align-self:start;padding:11vh 0 40px 6vw}
   h1{font-size:clamp(3.2rem,9vw - 2.6rem,7.5rem);max-width:6em}
-  header p,.by-what{font-size:clamp(1.0625rem,1.15vw,1.4rem)}
+  .by-what{font-size:clamp(1.0625rem,1.15vw,1.4rem)}
   .stack{margin:40px 6vw 0 -6vw}
   .floor{grid-column:1/-1;padding-inline:6vw}
 }
@@ -158,7 +197,6 @@ cite{font-style:normal;white-space:nowrap}
 <div class="room">
 <header>
   <h1>Books I read in&nbsp;2026</h1>
-  <p>Twelve titles in fifteen volumes. Two were&nbsp;rereads.</p>
   <fieldset class="by-what">
     <legend>Stack by</legend>
     <label><input type="radio" name="by" value="list" checked><span>list</span></label>
@@ -168,6 +206,29 @@ cite{font-style:normal;white-space:nowrap}
 </header>
 
 <ol class="stack">
+  <li class="spine thomas" data-year="1993" data-pages="548">
+    <svg viewBox="36 0 118 100" aria-hidden="true"><path class="line" stroke-width="1.6" opacity=".5" d="M66 0L58 30L70 62L62 100M108 0L112 44L100 100M40 33L58 30L112 44L154 33M46 67L70 62L106.400 70M104 82L154 91"/><path fill="#f5d56c" d="M58 30L112 44L106.400 70L70 62z"/></svg>
+    <cite>Collected Poems<br> 1945–1990</cite> <span class="who">R. S. Thomas<i>, </i><br>1993</span>
+  </li>
+  <li class="spine country" data-year="1962" data-pages="436">
+    <cite><b>Another</b> <b>Country</b></cite> <span class="who"><b>James Baldwin</b><i hidden>, </i><b>1962</b></span>
+  </li>
+  <li class="spine city" data-year="2023" data-pages="464">
+    <svg viewBox="0 0 160 100" aria-hidden="true"><path d="M130.0 -5.0L160.0 -5.0L160.0 9.0L130.0 9.0zM58.1 -2.5L88.0 -4.8L89.1 9.1L59.2 11.5zM146.6 12.0L176.6 12.0L176.6 26.0L146.6 26.0zM113.4 12.0L143.4 12.0L143.4 26.0L113.4 26.0zM76.6 10.1L106.6 9.5L106.9 23.5L76.9 24.1zM12.7 18.8L42.7 19.0L42.6 33.0L12.6 32.8zM130.0 29.0L160.0 29.0L160.0 43.0L130.0 43.0zM95.3 28.4L125.3 27.6L125.6 41.6L95.6 42.4zM25.6 31.2L55.5 29.1L56.5 43.1L26.5 45.1zM146.6 46.0L176.6 46.0L176.6 60.0L146.6 60.0zM113.4 46.0L143.4 46.0L143.4 60.0L113.4 60.0zM78.7 46.6L108.7 44.2L109.7 58.2L79.8 60.5zM44.1 39.3L73.8 44.0L71.6 57.8L41.9 53.1zM6.9 43.0L36.8 41.2L37.7 55.2L7.7 57.0zM130.0 63.0L160.0 63.0L160.0 77.0L130.0 77.0zM96.8 62.3L126.8 62.7L126.6 76.7L96.6 76.3zM63.6 62.0L93.6 63.4L92.9 77.4L63.0 76.0zM146.6 80.0L176.6 80.0L176.6 94.0L146.6 94.0zM113.4 80.0L143.4 80.0L143.4 94.0L113.4 94.0zM78.5 82.8L108.3 79.8L109.7 93.7L79.9 96.7zM130.0 97.0L160.0 97.0L160.0 111.0L130.0 111.0zM95.9 98.2L125.9 97.1L126.4 111.1L96.4 112.2zM62.5 96.5L92.5 97.9L91.8 111.9L61.9 110.5z"/></svg>
+    <cite>The City and<br> Its Uncertain Walls</cite> <span class="who">Haruki Murakami, 2023<i>, </i><br>tr. Philip Gabriel</span>
+  </li>
+  <li class="spine guide" data-year="1979" data-pages="224">
+    <cite>The Hitchhiker’s Guide<br> to the Galaxy</cite> <span class="who">Douglas Adams<i>, </i><br>1979, vol. 1</span>
+    <span class="shelf" aria-hidden="true">42</span>
+  </li>
+  <li class="spine livesuit" data-year="2024" data-pages="90">
+    <svg viewBox="0 0 84 100" aria-hidden="true"><path d="M0 0H84L73 58 63 0 52 58 42 0 31 58 21 0 10 58zM0 100H84L73.500 100 63 42 52.500 100 42 42 31.500 100 21 42 10.500 100z"/></svg>
+    <cite>Livesuit</cite> <span class="who">James S. A. Corey, 2024</span>
+  </li>
+  <li class="spine house" data-year="2008" data-pages="473">
+    <svg viewBox="0 0 132 100" aria-hidden="true"><path class="line" stroke-width="1.500" opacity=".6" d="M7 14a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M7 32a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M7 50a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M7 68a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M7 86a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M25 14a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M25 32a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M25 50a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M25 86a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M43 14a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M43 32a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M43 50a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M43 68a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M43 86a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M61 32a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M61 50a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M61 68a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M61 86a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M79 14a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M79 32a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M79 68a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M79 86a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M97 14a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M97 32a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M97 50a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M97 68a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M97 86a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M115 14a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M115 50a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M115 68a5 5 0 1 0 10 0a5 5 0 1 0 -10 0"/><circle class="lit" cx="30" cy="68" r="6"/><circle class="lit" cx="66" cy="14" r="6"/><circle class="lit" cx="84" cy="50" r="6"/><circle class="lit" cx="120" cy="32" r="6"/><circle class="lit" cx="120" cy="86" r="6"/></svg>
+    <cite>House of Suns</cite> <span class="who">Alastair Reynolds<i>, </i><br>2008</span>
+  </li>
   <li class="spine hyperion" data-year="1989" data-pages="482">
     <svg viewBox="0 0 53 100" aria-hidden="true"><path class="line" stroke-width="2.8" d="M4 0v100M11.5 0v100M19 0v100M26.5 0v100M34 0v100M41.5 0v100M49 0v100"/></svg>
     <cite>Hyperion</cite> <span class="who">Dan Simmons<i>, </i><br>1989</span>

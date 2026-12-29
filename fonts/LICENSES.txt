@@ -12,6 +12,11 @@ The typefaces in this folder and their copyright notices:
 - Copyright (c) 2015, Cadson Demak (info@cadsondemak.com)
 - Copyright 2020 The Grenze Gotisch Project Authors (https://github.com/Omnibus-Type/Grenze-Gotisch)
 - Copyright 2013 The Alegreya Sans Project Authors (https://github.com/huertatipografica/Alegreya-Sans)
+- Copyright 2020 The Castoro Project Authors (https://github.com/TiroTypeworks/Castoro)
+- Copyright 2020 The Libre Franklin Project Authors (https://github.com/googlefonts/Libre-Franklin)
+- Copyright 2020 The Klee Project Authors (https://github.com/fontworks-fonts/Klee)
+- Copyright 2023 The Caprasimo Project Authors (https://github.com/docrepair-fonts/caprasimo-fonts).
+- Copyright 2011 The Michroma Project Authors (https://github.com/googlefonts/Michroma-font)
 
 im-fell-dw-pica.woff2 has been cut down to the characters this page needs.
 
